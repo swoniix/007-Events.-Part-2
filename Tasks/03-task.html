@@ -18,9 +18,9 @@
 </head>
 
 <body>
-    <div></div>
-    <div></div>
-    <div></div>
+    <div id="click1"></div>
+    <div id="click2"></div>
+    <div id="click3"></div>
 
     <script>
         /*
@@ -29,6 +29,31 @@
         красного цвета на соответствующий div. Если зажаты клавиши Ctrl + A, то красная рамка добавляется сразу
         для всех div
         */
+        function addRedBorder(element) {
+            element.style.border = "3px solid red"
+        }
+        function addBorderToAllDivs() {
+            const allDivs = document.querySelectorAll("div");
+            allDivs.forEach(div => addRedBorder(div));
+        }
+        document.addEventListener("keydown", function (event) {
+
+            const pressedKey = event.key;
+            if (event.ctrlKey && pressedKey.toLowerCase() === "a") {
+                addBorderToAllDivs();
+                return;
+            }
+            const validKeys = ["1", "2", "3"];
+
+            if (validKeys.includes(pressedKey)) {
+                const targetDivId = "click" + pressedKey;
+                const targetDiv = document.getElementById(targetDivId);
+
+                if (targetDiv) {
+                    addRedBorder(targetDiv);
+                }
+            }
+        });
     </script>
 </body>
 

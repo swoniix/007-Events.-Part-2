@@ -29,6 +29,11 @@
         let distance = 10;
 
         document.addEventListener("keydown", function (e) {
+            let distance = 10;
+
+            if (event.shiftKey) {
+                distance = 30;
+            }
             switch (e.code) {
                 case "ArrowLeft":
                     moveLeft(div, distance);

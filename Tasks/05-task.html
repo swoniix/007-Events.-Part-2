@@ -11,10 +11,12 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         #userList {
             width: 200px;
             display: inline-block;
         }
+
         #userList>li {
             cursor: pointer;
             list-style: none;
@@ -26,7 +28,7 @@
 
         #output {
             display: inline-block;
-            border:1px solid gray;
+            border: 1px solid gray;
             padding: 10px;
             vertical-align: top;
             margin-top: 20px;
@@ -162,6 +164,17 @@
             li.addEventListener("mouseenter", mouseEnterHandler);
             li.dataset.userNumber = index;
             uslerList.append(li);
+        }
+        function mouseEnterHandler(event) {
+            const userIndex = event.target.dataset.userNumber;
+            const user = users[userIndex];
+
+            const output = document.querySelector("#output");
+
+            output.innerHTML = `<p><strong>Возраст:</strong> ${user.age}</p>
+        <p><strong>Баланс:</strong> $${user.balance}</p>
+        <p><strong>Компания:</strong> ${user.company}</p>
+        <p><strong>Email:</strong> ${user.email}</p>`
         }
     </script>
 </body>
